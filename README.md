@@ -9,7 +9,7 @@ O login é conferido por um script do Google (Apps Script) ligado a uma planilha
 - **Administrador**: usa o site normalmente e vê o botão "Administração", onde cria acessos, define o limite de carretilhas de cada um (0 = sem limite), zera a contagem, troca senhas, desbloqueia e desativa acessos.
 - **Usuário**: usa o site e vê quantas carretilhas ainda pode gerar.
 
-Antes de cada download, o site pede ao servidor para liberar a geração. Se o limite acabou, o arquivo não é baixado.
+Antes de cada download, o site pede ao servidor para liberar a geração. Se o limite acabou, o arquivo não é baixado. O arquivo é gerado antes de pedir a liberação, e se ele não chegar a ser salvo o crédito é devolvido. O lote é liberado numa chamada só.
 
 ## Recursos
 
@@ -23,6 +23,10 @@ Antes de cada download, o site pede ao servidor para liberar a geração. Se o l
 - **Modelos prontos**: o administrador salva combinações de texto, fonte e desenho; todos os usuários podem aplicar com um clique.
 - **Minhas carretilhas**: as últimas 30 geradas por cada usuário, com miniatura. "Baixar de novo" não gasta o limite.
 - **Resumo** (administrador): carretilhas do mês, por usuário, últimos 6 meses, fontes e desenhos mais usados.
+- **Pedidos** (versão 2.1): cliente, WhatsApp e valor opcionais em cada geração; o painel mostra o que falta imprimir, entregar e receber, com totais do mês.
+- **Mesa com pendentes** (administrador): junta até 16 pedidos "Aguardando" compatíveis num 3MF só e marca como "Impresso".
+- **Imagem para o cliente**: prévia com o logo e o nome, pronta para mandar no WhatsApp (não gasta limite).
+- **Aviso de caractere**: avisa e bloqueia o download quando a fonte escolhida não tem algum caractere (aspas curvas, º, emojis).
 
 ## Registro
 
@@ -33,5 +37,6 @@ Cada geração liberada fica na aba "Registro" da planilha (usuário, textos, fo
 - O conteúdo do site fica criptografado (AES-GCM). A chave só é entregue pelo servidor depois de um login válido; sem ela, o arquivo publicado só mostra a tela de login.
 - Sessões expiram (12 h, ou 7 dias com "Manter conectado"). Acessos desativados perdem a entrada na hora.
 - 5 senhas erradas seguidas bloqueiam o usuário por 15 minutos no servidor, além da espera crescente na tela de login.
-- Política de segurança de conteúdo (CSP) restritiva: só rodam os scripts da própria página e as três bibliotecas fixadas por versão, com verificação de integridade (SRI). A página só fala com script.google.com.
+- Política de segurança de conteúdo (CSP) restritiva: só rodam os scripts da própria página e as três bibliotecas fixadas por versão, com verificação de integridade (SRI). A página só fala com script.google.com (e com o próprio endereço, para a troca de chave).
+- O administrador pode trocar a chave pelo painel: a página é cifrada de novo no navegador e publicada aqui pelo script do Google; cópias antigas param de abrir em 15 minutos.
 - A página não abre dentro de outros sites (proteção contra clickjacking) e não é indexada por buscadores.
